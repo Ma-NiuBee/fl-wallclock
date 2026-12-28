@@ -1,0 +1,19 @@
+{
+  "name": "sanity_fmnist_deadline_a0.1_s0",
+  "strategy": "deadline",
+  "seed": 0,
+  "rounds": 100,
+  "real_round_mean_s": 2.9357845999999994,
+  "pred_round_mean_s": 2.885313299999999,
+  "real_wall_total_s": 293.57845999999995,
+  "pred_wall_total_s": 288.5313299999999,
+  "rel_err_median": 0.017465,
+  "rel_err_mean": 0.0174262,
+  "abs_rel_err_median": 0.017465,
+  "abs_rel_err_mean": 0.0178996,
+  "abs_rel_err_p95": 0.032923499999999994,
+  "pearson_r": 0.9018166835865711,
+  "rounds_real_gt_pred": 96,
+  "warmed_up_true": true,
+  "final_acc": 0.8167
+}

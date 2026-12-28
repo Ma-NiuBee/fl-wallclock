@@ -1,0 +1,39 @@
+\begin{table}[htbp]\centering\small
+\caption{Policy variants on FashionMNIST ($\alpha=0.1$). The same three seeds are used throughout. Differences subtract DeadlineFed within each seed. W/T/L counts positive, zero and negative accuracy differences. All runs extend beyond 600 modeled seconds. Dispersion is the sample standard deviation.}\label{tab:mechanism}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrr}\toprule
+Readout & Policy & Seed 0/1/2 & Mean $\pm$ SD & Difference $\pm$ SD & W/T/L \\
+\midrule
+Step 300 & DeadlineFed & .8246/.7778/.7765 & $0.7930\pm 0.0274$ & --- & --- \\
+ & Fixed upload & .8040/.7833/.7744 & $0.7872\pm 0.0152$ & $-0.0057\pm 0.0134$ & 1/0/2 \\
+ & Random feasible & .7895/.7362/.7970 & $0.7742\pm 0.0332$ & $-0.0187\pm 0.0341$ & 1/0/2 \\
+\midrule
+Step 600 & DeadlineFed & .8453/.8066/.8179 & $0.8233\pm 0.0199$ & --- & --- \\
+ & Fixed upload & .8028/.8183/.8071 & $0.8094\pm 0.0080$ & $-0.0139\pm 0.0272$ & 1/0/2 \\
+ & Random feasible & .7415/.8470/.8236 & $0.8040\pm 0.0554$ & $-0.0192\pm 0.0753$ & 2/0/1 \\
+\midrule
+Best 300 & DeadlineFed & .8279/.8107/.8187 & $0.8191\pm 0.0086$ & --- & --- \\
+ & Fixed upload & .8118/.8119/.8122 & $0.8120\pm 0.0002$ & $-0.0071\pm 0.0087$ & 1/0/2 \\
+ & Random feasible & .8245/.8337/.8343 & $0.8308\pm 0.0055$ & $+0.0117\pm 0.0136$ & 2/0/1 \\
+\midrule
+Best 600 & DeadlineFed & .8453/.8397/.8393 & $0.8414\pm 0.0034$ & --- & --- \\
+ & Fixed upload & .8212/.8249/.8328 & $0.8263\pm 0.0059$ & $-0.0151\pm 0.0088$ & 0/0/3 \\
+ & Random feasible & .8469/.8474/.8444 & $0.8462\pm 0.0016$ & $+0.0048\pm 0.0031$ & 3/0/0 \\
+\midrule
+Last 400 & DeadlineFed & .8431/.8163/.8274 & $0.8289\pm 0.0135$ & --- & --- \\
+ & Fixed upload & .8007/.8085/.8265 & $0.8119\pm 0.0132$ & $-0.0170\pm 0.0222$ & 0/0/3 \\
+ & Random feasible & .8323/.8405/.8498 & $0.8409\pm 0.0088$ & $+0.0119\pm 0.0197$ & 2/0/1 \\
+\bottomrule\end{tabular}%
+}\par\medskip
+\begin{tabular}{lrrrrr}\toprule
+ & \multicolumn{3}{c}{Time to round (s)} & \multicolumn{2}{c}{At round 400} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Policy & 100 & 200 & 400 & Up (MB) & Mean $q$ \\ \midrule
+DeadlineFed & $284.2\pm 8.1$ & $570.8\pm 14.1$ & $1147.0\pm 20.8$ & 3072.26 & 0.7803 \\
+Fixed upload & $239.4\pm 25.0$ & $477.6\pm 49.6$ & $959.9\pm 93.7$ & 7.52 & 0.0010 \\
+Random feasible & $289.0\pm 2.2$ & $577.2\pm 4.2$ & $1154.4\pm 8.8$ & 2813.90 & 0.6840 \\
+\bottomrule\end{tabular}
+\par\smallskip\begin{minipage}{0.96\linewidth}\footnotesize
+Step and best use modeled seconds; last uses the checkpoint at round 400. Seed scores omit the leading zero. Up is the mean cumulative upload in decimal MB. Mean $q$ weights each client participation equally. Each run downloaded 3762.336 MB over 400 rounds.
+\end{minipage}\end{table}

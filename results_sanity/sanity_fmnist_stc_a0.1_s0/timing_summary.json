@@ -1,0 +1,19 @@
+{
+  "name": "sanity_fmnist_stc_a0.1_s0",
+  "strategy": "stc",
+  "seed": 0,
+  "rounds": 100,
+  "real_round_mean_s": 5.9383951999999995,
+  "pred_round_mean_s": 5.9272331000000005,
+  "real_wall_total_s": 593.83952,
+  "pred_wall_total_s": 592.7233100000001,
+  "rel_err_median": 0.002235,
+  "rel_err_mean": 0.0021526999999999996,
+  "abs_rel_err_median": 0.002965,
+  "abs_rel_err_mean": 0.0040037,
+  "abs_rel_err_p95": 0.0102715,
+  "pearson_r": 0.9999484488363143,
+  "rounds_real_gt_pred": 71,
+  "warmed_up_true": true,
+  "final_acc": 0.8108
+}

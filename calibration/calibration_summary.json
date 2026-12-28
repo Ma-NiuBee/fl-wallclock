@@ -1,0 +1,81 @@
+{
+  "chosen": {
+    "per_sample_time_s": 0.00018433478574097443,
+    "median_bw_mb": 0.6512705000000001,
+    "speed_sigma": 0.6,
+    "bw_sigma": 0.8,
+    "slow_frac": 0.1,
+    "slow_factor": 0.1,
+    "num_threads": 4,
+    "epochs": 1,
+    "batch_size": 32,
+    "lr": 0.05
+  },
+  "per_sample_time_runs": [
+    {
+      "file": "calibration/timing_run1.json",
+      "per_sample_time_s": 0.0001669256247032602,
+      "fit_intercept_s": 0.010237794839928194,
+      "fit_rel_error_median": 0.1344363089963068,
+      "eval_test_time_s_median": 1.701949099999183,
+      "threads": 4
+    },
+    {
+      "file": "calibration/timing_run2.json",
+      "per_sample_time_s": 0.0001339765255886931,
+      "fit_intercept_s": 0.02859030066992123,
+      "fit_rel_error_median": 0.1705380914048718,
+      "eval_test_time_s_median": 1.5720282000002044,
+      "threads": 4
+    },
+    {
+      "file": "calibration/timing_run3.json",
+      "per_sample_time_s": 0.00020174394677868867,
+      "fit_intercept_s": -0.01812509084308754,
+      "fit_rel_error_median": 0.1777111154757534,
+      "eval_test_time_s_median": 1.696959999997489,
+      "threads": 4
+    },
+    {
+      "file": "calibration/timing_calibration.json",
+      "per_sample_time_s": 0.0002636487657591356,
+      "fit_intercept_s": -0.022487741841266992,
+      "fit_rel_error_median": 0.14037584078603516,
+      "eval_test_time_s_median": 1.593678799999907,
+      "threads": 4
+    }
+  ],
+  "per_sample_time_stats": {
+    "median_ms": 0.18433478574097442,
+    "min_ms": 0.1339765255886931,
+    "max_ms": 0.2636487657591356,
+    "std_ms": 0.05544730573473166
+  },
+  "bandwidth": {
+    "n": 16,
+    "down_mb_s": [
+      5.922,
+      3.188,
+      1.335,
+      3.359,
+      0.41,
+      0.303,
+      0.472,
+      0.254
+    ],
+    "up_mb_s": [
+      0.626,
+      0.73,
+      0.415,
+      0.645,
+      0.658,
+      0.605,
+      0.681,
+      0.686
+    ],
+    "down_median": 0.9037474999999999,
+    "up_median": 0.6512705000000001,
+    "down_ln_std": 1.237608278558888,
+    "up_ln_std": 0.1738530820259748
+  }
+}

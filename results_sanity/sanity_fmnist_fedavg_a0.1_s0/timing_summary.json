@@ -1,0 +1,19 @@
+{
+  "name": "sanity_fmnist_fedavg_a0.1_s0",
+  "strategy": "fedavg",
+  "seed": 0,
+  "rounds": 100,
+  "real_round_mean_s": 9.8388923,
+  "pred_round_mean_s": 9.828777,
+  "real_wall_total_s": 983.8892299999999,
+  "pred_wall_total_s": 982.8777,
+  "rel_err_median": 0.0009350000000000001,
+  "rel_err_mean": 0.0010672,
+  "abs_rel_err_median": 0.001405,
+  "abs_rel_err_mean": 0.0018334,
+  "abs_rel_err_p95": 0.0049015,
+  "pearson_r": 0.999989580622178,
+  "rounds_real_gt_pred": 75,
+  "warmed_up_true": true,
+  "final_acc": 0.819
+}

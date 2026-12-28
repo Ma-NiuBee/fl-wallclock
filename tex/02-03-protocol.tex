@@ -1,0 +1,48 @@
+\section{Related Work}\label{sec:related}
+\subsection{Communication and local computation}
+FedAvg trades local computation for communication rounds \cite{McMahan2017}; FedProx regularizes local updates \cite{Li2020}. Sparse ternary compression combines sparsification with other coding decisions \cite{Sattler2020}. We isolate top-$k$ sparsification with error feedback and a dense downlink in our STC variant. Our analysis draws on work on error feedback and biased compression \cite{Stich2018,Karimireddy2019,FedEF2023}; it explicitly tracks how much local work each selected client performs.
+\subsection{Selection under system heterogeneity}
+Power-of-Choice uses local loss to prioritize candidates \cite{Cho2022}. FedCS studies deadline-constrained admission \cite{Nishio2019}; Oort combines statistical and system utility to reduce time to accuracy \cite{Oort2021}. PyramidFL uses fine-grained participant selection \cite{PyramidFL2022}. These approaches motivate comparisons in time as well as rounds. We use a common synchronous accounting rule throughout.
+\subsection{Joint scheduling and compression}
+Deadline-aware selection and joint decisions about participation and communication are established research directions \cite{DACS2026,FedCG2023,FedCG2024,RFCSC2025}. Our case study uses a finite payload grid and a deterministic admission test. We use this simple design to examine how performance comparisons change across budgets; the time constraint itself follows directly from admission.
+\subsection{Evaluation and positioning}\label{sec:positioning}
+Time to accuracy measures a first crossing \cite{Oort2021}. The last checkpoint available at a budget can fall below a previously reached target. The best checkpoint also depends on how many opportunities a policy had to obtain a high test score. We use matched checkpoint rules to distinguish these effects from changing the budget axis, and a separate timing check to assess what the modeled clock omits.
+
+\section{System model and evaluation protocol}\label{sec:model}
+\subsection{Setting}\label{sec:setting}
+We partition training labels across $M=100$ nominal clients using classwise Dirichlet draws with $\alpha\in\{0.1,0.5\}$. Smaller $\alpha$ means greater label skew. Only $\mathcal A=\{i:n_i>0\}$ participates. Each selected client trains for one epoch with shuffled mini-batches of 32, retaining a short final batch, and an SGD learning rate of 0.05. The server weights the updates by local sample count among the selected clients. We use an MLP on FashionMNIST and a small CNN on CIFAR-10.
+
+\subsection{Time model}\label{sec:timemodel}
+For $P$ parameters, relative speed $s_i$, throughputs in bytes per second, and per-sample reference time $t_{\rm ref}$, define
+\begin{align*}
+ T_i(q)&=c_i+d_i+u_i(q),& c_i&=n_i t_{\rm ref}/s_i,\\
+ d_i&=4P/b_i^{\rm down},&u_i(q)&=B(q)/b_i^{\rm up},\\
+ B(q)&=\begin{cases}8\,\mathrm{round}(qP),&0<q<1,\\4P,&q=1.\end{cases}
+\end{align*}
+For the grid and models considered, $\mathrm{round}(qP)\ge1$ at every grid point. A sparse coordinate costs four bytes each for the value and index. Downlinks are dense. For an update from $w_t$ to $w_{t+1}$ let $\tau_t=\max_{i\in S_t}T_i(q_{t,i})$, $W_0=0$ and $W_R=\sum_{t=0}^{R-1}\tau_t$. This clock excludes selection (including proxy collection and scoring), encoding and decoding overhead beyond the stated model, orchestration, aggregation, evaluation, queueing and failures. It is independent of elapsed CPU time spent running the simulator.
+
+We use the same bandwidth draw for a client's two directions, with a median of 0.65 decimal MB/s and log-scale standard deviation 0.8. Relative speed is log-normal with log-scale standard deviation 0.6 and median one before slowing the first 10 of 100 profiles by a factor of ten. These distributions are scenario choices. The main configurations use $t_{\rm ref}=0.000184$ s on FashionMNIST (rounded from calibration) and $0.0003459834$ s on CIFAR-10 for both partitions. We use $\tau=3$ s for DeadlineFed except in the budget sweep.
+
+\subsection{Endpoints and changes to the analysis}\label{sec:protocol}
+Let $A_r$ be the test accuracy logged after round $r$, and $j(T)=\max\{r:W_r\le T\}$ over the available log, including initialization at $r=0$. We distinguish
+\begin{align*}
+ \mathrm{last}@R&=A_R, &\mathrm{best}@R&=\max_{1\le r\le R}A_r,\\
+ \mathrm{step}@T&=A_{j(T)}, &\mathrm{best}@T&=\max_{0\le r\le j(T)}A_r .
+\end{align*}
+We use logged cumulative time without interpolation. The round endpoints require a completed round $R$. At the reported positive horizons initialization never determines the best score. If $W_{\rm end}<T$, we mark a run as ending early: step carries the last value forward and best retains the highest value observed. Neither describes continued training. A test-set maximum is a retrospective sensitivity measure, not a deployable checkpoint selection rule.
+
+\paragraph{Protocol history.} The internal FashionMNIST plan dated 24 December 2026 specified five strategies, five seeds, best through round 100 and a maximum over checkpoints by time $T$, emphasizing 600 and 1200 s. It also specified a final-value exception for early stops. The historical maximum series used the maximum even for those runs. The 25 December audit specified a last-completed-checkpoint readout for the clean CIFAR-10 analysis. The 27 December manuscript used that readout in its main time table but retained the maximum-based series in its rank figure. On 28 December we extended the 11 trajectories that ended before 2400 s and made common coverage the primary comparison. We retain the original caps as a sensitivity analysis. We report both checkpoint rules and add 1800 s as a diagnostic horizon. The three-second setting followed an exploratory probe. These are internal specifications and subsequent analysis choices; we claim no public registration.
+
+\paragraph{First passage.} We use $\mathrm{TTT}(x)=\min\{W_r:A_r\ge x\}$ on the full logged trajectory. Unreached targets are right-censored at the last logged time. Of the original FashionMNIST targets $0.75,0.78,0.80$, we focus on 0.80 and add 0.85 as a supplementary target. CIFAR-10 targets 0.25 and 0.30 were selected during subsequent audit and analysis. These thresholds do not constitute a confirmatory test. We report separately whether the first hit occurred by 2400 s.
+
+\paragraph{Pairing and ranks.} Seeds 0--4 pair data partitions and profiles across strategies. They need not produce identical training random streams. We summarize per-seed values by a mean and sample standard deviation. Paired differences always subtract DeadlineFed from the comparator. We count positive, zero and negative differences before rounding; the two-sided exact binomial sign test drops ties. Its smallest attainable value with five nonzero pairs is $2/2^5=0.0625$.
+
+For FashionMNIST we compare unrounded five-seed means across FedAvg, FedProx, the STC variant, PoC and DeadlineFed using Kendall's $\tau_b$. The adapted Oort-style comparator was added separately. The original manuscript's intended comparison, best through round 100 versus step at $T$, changes both axes. Our primary comparison holds the latest-checkpoint rule fixed (last versus step); best versus best is a matched sensitivity analysis. For each of 10,000 bootstrap draws we resample five seed indices jointly across methods and both endpoints, recompute means and ranks, and take the 2.5th and 97.5th percentiles of valid coefficients. We reuse the same draws across concentrations, horizons and cap choices. Separately, the two-sided label-permutation fraction is the proportion of all 120 permutations of one method vector with absolute $\tau_b$ at least as large as observed, counting tied permutations with multiplicity. This fraction concerns five method labels, not sampling uncertainty across seeds. Methods are a fixed design, and budgets and contrasts are dependent; we use no rejection threshold.
+
+\subsection{Scheduling question}\label{sec:problem}
+Let $\mathcal Q=\{1,0.5,0.25,0.1,0.05,0.02,0.01,0.001\}$. Write
+\begin{align*}
+ \mathcal F_t(\tau)&=\{i\in\mathcal A:\exists q\in\mathcal Q,\ T_i(q)\le\tau\},\\
+ q_i^{\max}(\tau)&=\max\{q\in\mathcal Q:T_i(q)\le\tau\},\qquad i\in\mathcal F_t(\tau).
+\end{align*}
+For this grid the smallest payload occurs at $q=0.001$. We seek a policy choosing at most $K=10$ participants and feasible ratios. We evaluate the latest model at fixed horizons and, separately, record first passages. Optimizing one criterion need not optimize the other. No test score enters the round-level decision rule.

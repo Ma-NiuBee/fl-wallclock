@@ -1,0 +1,31 @@
+{
+  "t_ref": 0.00011251088699436694,
+  "calibration": {
+    "t_ref": 0.00011251088699436694,
+    "intercept": 0.008000776224172728,
+    "median_ct_over_n": 0.00012419185358524307,
+    "n_samples_measured": 120,
+    "ns_min": 21,
+    "ns_max": 1715,
+    "mean_ct": 0.07155348833366589
+  },
+  "base": {
+    "dataset": "fmnist",
+    "epochs": 1,
+    "lr": 0.05,
+    "batch_size": 32,
+    "num_clients": 100,
+    "per_round": 10,
+    "alpha": 0.1,
+    "seed": 0,
+    "num_threads": 1,
+    "data_dir": "C:\\Users\\\u664b\\Desktop\\s\\fl-wallclock\\data",
+    "median_bw_mb": 0.65,
+    "bw_sigma": 0.8,
+    "speed_sigma": 0.0,
+    "slow_frac": 0.0,
+    "slow_factor": 0.1,
+    "time_budget": 0.0,
+    "keep_ratio": 0.1
+  }
+}

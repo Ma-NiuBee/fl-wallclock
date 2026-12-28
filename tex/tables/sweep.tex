@@ -1,0 +1,40 @@
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{FashionMNIST, $\alpha=0.1$, three seeds. First 25 rows: 200 rounds with bandwidth dispersion (BW) or slow fraction (Slow) varied separately from the default (0.8, 0.1). Last five: 400-round deadline sweep. Means and sample standard deviations; brackets count early stops. The 600 s column mixes carried-forward and ongoing runs. Use the fully covered 300 s column for environment comparisons.}\label{tab:sweep}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}\toprule
+Setting & Method & End (s) & End accuracy & Step 300 s & \shortstack{Step 600 s\\under round cap} \\ \midrule
+BW 0 & FedAvg & $851.3{\scriptstyle\,\pm\,}165.7$ & $0.8295{\scriptstyle\,\pm\,}0.0106$ & $0.7776{\scriptstyle\,\pm\,}0.0430$ & $0.8034{\scriptstyle\,\pm\,}0.0418$ \\
+BW 0 & FedProx & $851.3{\scriptstyle\,\pm\,}165.7$ & $0.8304{\scriptstyle\,\pm\,}0.0128$ & $0.7852{\scriptstyle\,\pm\,}0.0309$ & $0.8043{\scriptstyle\,\pm\,}0.0396$ \\
+BW 0 & STC & $619.8{\scriptstyle\,\pm\,}165.7$ & $0.8235{\scriptstyle\,\pm\,}0.0144$ & $0.7796{\scriptstyle\,\pm\,}0.0236$ & $0.8212{\scriptstyle\,\pm\,}0.0184$$^{[2]}$ \\
+BW 0 & PoC & $832.4{\scriptstyle\,\pm\,}146.1$ & $0.8206{\scriptstyle\,\pm\,}0.0156$ & $0.7950{\scriptstyle\,\pm\,}0.0271$ & $0.8162{\scriptstyle\,\pm\,}0.0078$ \\
+BW 0 & DeadlineFed & $593.5{\scriptstyle\,\pm\,}2.5$ & $0.8223{\scriptstyle\,\pm\,}0.0244$ & $0.8038{\scriptstyle\,\pm\,}0.0365$ & $0.8223{\scriptstyle\,\pm\,}0.0244$$^{[3]}$ \\
+Default & FedAvg & $2337.6{\scriptstyle\,\pm\,}528.0$ & $0.8295{\scriptstyle\,\pm\,}0.0106$ & $0.7443{\scriptstyle\,\pm\,}0.0114$ & $0.7558{\scriptstyle\,\pm\,}0.0383$ \\
+Default & FedProx & $2337.6{\scriptstyle\,\pm\,}528.0$ & $0.8304{\scriptstyle\,\pm\,}0.0128$ & $0.7432{\scriptstyle\,\pm\,}0.0115$ & $0.7576{\scriptstyle\,\pm\,}0.0389$ \\
+Default & STC & $1451.3{\scriptstyle\,\pm\,}295.0$ & $0.8235{\scriptstyle\,\pm\,}0.0144$ & $0.7602{\scriptstyle\,\pm\,}0.0400$ & $0.7704{\scriptstyle\,\pm\,}0.0391$ \\
+Default & PoC & $2358.0{\scriptstyle\,\pm\,}392.6$ & $0.8206{\scriptstyle\,\pm\,}0.0156$ & $0.7123{\scriptstyle\,\pm\,}0.0520$ & $0.7448{\scriptstyle\,\pm\,}0.0308$ \\
+Default & DeadlineFed & $570.8{\scriptstyle\,\pm\,}14.1$ & $0.8188{\scriptstyle\,\pm\,}0.0242$ & $0.7930{\scriptstyle\,\pm\,}0.0274$ & $0.8188{\scriptstyle\,\pm\,}0.0242$$^{[3]}$ \\
+BW 1.5 & FedAvg & $10169.5{\scriptstyle\,\pm\,}6478.5$ & $0.8295{\scriptstyle\,\pm\,}0.0106$ & $0.6131{\scriptstyle\,\pm\,}0.0314$ & $0.6896{\scriptstyle\,\pm\,}0.0146$ \\
+BW 1.5 & FedProx & $10169.5{\scriptstyle\,\pm\,}6478.5$ & $0.8304{\scriptstyle\,\pm\,}0.0128$ & $0.6143{\scriptstyle\,\pm\,}0.0314$ & $0.6898{\scriptstyle\,\pm\,}0.0147$ \\
+BW 1.5 & STC & $6125.8{\scriptstyle\,\pm\,}3881.4$ & $0.8235{\scriptstyle\,\pm\,}0.0144$ & $0.6997{\scriptstyle\,\pm\,}0.0273$ & $0.7317{\scriptstyle\,\pm\,}0.0157$ \\
+BW 1.5 & PoC & $10034.2{\scriptstyle\,\pm\,}5000.1$ & $0.8206{\scriptstyle\,\pm\,}0.0156$ & $0.6087{\scriptstyle\,\pm\,}0.1378$ & $0.7096{\scriptstyle\,\pm\,}0.0400$ \\
+BW 1.5 & DeadlineFed & $506.1{\scriptstyle\,\pm\,}85.7$ & $0.8085{\scriptstyle\,\pm\,}0.0087$ & $0.7840{\scriptstyle\,\pm\,}0.0204$ & $0.8085{\scriptstyle\,\pm\,}0.0087$$^{[3]}$ \\
+Slow 0 & FedAvg & $2300.7{\scriptstyle\,\pm\,}549.9$ & $0.8295{\scriptstyle\,\pm\,}0.0106$ & $0.7472{\scriptstyle\,\pm\,}0.0078$ & $0.7716{\scriptstyle\,\pm\,}0.0052$ \\
+Slow 0 & FedProx & $2300.7{\scriptstyle\,\pm\,}549.9$ & $0.8304{\scriptstyle\,\pm\,}0.0128$ & $0.7456{\scriptstyle\,\pm\,}0.0093$ & $0.7761{\scriptstyle\,\pm\,}0.0064$ \\
+Slow 0 & STC & $1392.8{\scriptstyle\,\pm\,}330.8$ & $0.8235{\scriptstyle\,\pm\,}0.0144$ & $0.7362{\scriptstyle\,\pm\,}0.0190$ & $0.8157{\scriptstyle\,\pm\,}0.0143$ \\
+Slow 0 & PoC & $2315.1{\scriptstyle\,\pm\,}421.6$ & $0.8206{\scriptstyle\,\pm\,}0.0156$ & $0.7102{\scriptstyle\,\pm\,}0.0483$ & $0.7751{\scriptstyle\,\pm\,}0.0236$ \\
+Slow 0 & DeadlineFed & $568.9{\scriptstyle\,\pm\,}16.7$ & $0.7937{\scriptstyle\,\pm\,}0.0324$ & $0.7833{\scriptstyle\,\pm\,}0.0582$ & $0.7937{\scriptstyle\,\pm\,}0.0324$$^{[3]}$ \\
+Slow 0.2 & FedAvg & $2377.0{\scriptstyle\,\pm\,}520.6$ & $0.8295{\scriptstyle\,\pm\,}0.0106$ & $0.7332{\scriptstyle\,\pm\,}0.0103$ & $0.7453{\scriptstyle\,\pm\,}0.0337$ \\
+Slow 0.2 & FedProx & $2377.0{\scriptstyle\,\pm\,}520.6$ & $0.8304{\scriptstyle\,\pm\,}0.0128$ & $0.7343{\scriptstyle\,\pm\,}0.0049$ & $0.7464{\scriptstyle\,\pm\,}0.0338$ \\
+Slow 0.2 & STC & $1494.9{\scriptstyle\,\pm\,}287.1$ & $0.8235{\scriptstyle\,\pm\,}0.0144$ & $0.7305{\scriptstyle\,\pm\,}0.0457$ & $0.7853{\scriptstyle\,\pm\,}0.0238$ \\
+Slow 0.2 & PoC & $2396.4{\scriptstyle\,\pm\,}383.9$ & $0.8206{\scriptstyle\,\pm\,}0.0156$ & $0.6955{\scriptstyle\,\pm\,}0.0455$ & $0.7840{\scriptstyle\,\pm\,}0.0256$ \\
+Slow 0.2 & DeadlineFed & $573.5{\scriptstyle\,\pm\,}12.3$ & $0.8220{\scriptstyle\,\pm\,}0.0112$ & $0.7958{\scriptstyle\,\pm\,}0.0276$ & $0.8220{\scriptstyle\,\pm\,}0.0112$$^{[3]}$ \\
+$\tau=$1.5 & DeadlineFed & $592.1{\scriptstyle\,\pm\,}6.5$ & $0.8368{\scriptstyle\,\pm\,}0.0084$ & $0.8193{\scriptstyle\,\pm\,}0.0120$ & $0.8368{\scriptstyle\,\pm\,}0.0084$$^{[3]}$ \\
+$\tau=$2 & DeadlineFed & $780.0{\scriptstyle\,\pm\,}13.1$ & $0.8386{\scriptstyle\,\pm\,}0.0086$ & $0.7883{\scriptstyle\,\pm\,}0.0147$ & $0.8349{\scriptstyle\,\pm\,}0.0042$ \\
+$\tau=$3 & DeadlineFed & $1147.0{\scriptstyle\,\pm\,}20.8$ & $0.8289{\scriptstyle\,\pm\,}0.0135$ & $0.7930{\scriptstyle\,\pm\,}0.0274$ & $0.8233{\scriptstyle\,\pm\,}0.0199$ \\
+$\tau=$4 & DeadlineFed & $1476.3{\scriptstyle\,\pm\,}89.1$ & $0.8285{\scriptstyle\,\pm\,}0.0332$ & $0.8104{\scriptstyle\,\pm\,}0.0086$ & $0.7815{\scriptstyle\,\pm\,}0.0057$ \\
+$\tau=$5 & DeadlineFed & $1678.8{\scriptstyle\,\pm\,}192.6$ & $0.8375{\scriptstyle\,\pm\,}0.0159$ & $0.7889{\scriptstyle\,\pm\,}0.0225$ & $0.7966{\scriptstyle\,\pm\,}0.0031$ \\
+\bottomrule\end{tabular}% 
+}
+\end{table}
+

@@ -1,0 +1,39 @@
+% !TEX program = xelatex
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{algorithm,algpseudocode}
+\usepackage{newfloat}
+\DeclareFloatingEnvironment[fileext=lor,name=Rank audit,placement=htbp]{rankaudit}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\setlength{\emergencystretch}{2em}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.65}
+\journal{Performance Evaluation}
+\hypersetup{pdftitle={How Budget and Checkpoint Choices Affect Federated Learning Rankings},pdfauthor={Jinxi Zhang},pdfsubject={Federated learning; modeled wall-clock budgets; evaluation protocol},pdfkeywords={federated learning, wall-clock budget, client selection, gradient compression, evaluation protocol}}
+\begin{document}
+\begin{frontmatter}
+\title{How Budget and Checkpoint Choices Affect Federated Learning Rankings}
+\author[a]{Jinxi Zhang}
+\affiliation[a]{organization={Dianchi College}, city={Kunming}, state={Yunnan}, country={China}}
+\ead{1713986259@qq.com}
+\ead[orcid]{https://orcid.org/0009-0002-1588-1034}
+\input{abstract}
+\end{frontmatter}
+\input{01-opening}
+\input{02-03-protocol}
+\input{04-theory}
+\input{05-results}
+\input{06-08-close}
+\input{09-declarations}
+\clearpage
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

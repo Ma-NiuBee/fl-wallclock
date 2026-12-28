@@ -1,0 +1,118 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.6cm,landscape]{geometry}
+\usepackage{booktabs,amsmath,amssymb,graphicx}
+\usepackage[font=small]{caption}
+\begin{document}
+\begin{table}[htbp]\centering\small
+\caption{FashionMNIST under the round budget: best test accuracy within the first $R$ rounds (acc@$R$), mean $\pm$ s.d. over five paired seeds. The pre-registered ordering is at $R=100$.}
+\label{tab:roundbudget}
+\begin{tabular}{lcccccc}
+\toprule
+ & & \multicolumn{4}{c}{acc@$R$} \\
+\cmidrule(lr){3-6}
+$\alpha$ & Strategy & $R=50$ & $R=100$ & $R=200$ & $R=400$ \\
+\midrule
+0.1 & FedAvg & $0.8003 \pm 0.0139$ & $0.8344 \pm 0.0032$ & $0.8513 \pm 0.0025$ & $0.8660 \pm 0.0023$ \\
+0.1 & FedProx & $0.7990 \pm 0.0121$ & $0.8340 \pm 0.0034$ & $0.8495 \pm 0.0019$ & $0.8654 \pm 0.0026$ \\
+0.1 & STC (top-$k$ + EF) & $0.7921 \pm 0.0112$ & $0.8290 \pm 0.0041$ & $0.8463 \pm 0.0023$ & $0.8624 \pm 0.0032$ \\
+0.1 & PoC & $0.8010 \pm 0.0073$ & $0.8283 \pm 0.0049$ & $0.8479 \pm 0.0015$ & $0.8648 \pm 0.0016$ \\
+0.1 & DeadlineFed & $0.8037 \pm 0.0175$ & $0.8211 \pm 0.0114$ & $0.8379 \pm 0.0076$ & $0.8542 \pm 0.0032$ \\
+\midrule
+0.5 & FedAvg & $0.8350 \pm 0.0033$ & $0.8543 \pm 0.0022$ & $0.8699 \pm 0.0016$ & $0.8826 \pm 0.0015$ \\
+0.5 & FedProx & $0.8331 \pm 0.0034$ & $0.8530 \pm 0.0021$ & $0.8684 \pm 0.0019$ & $0.8818 \pm 0.0018$ \\
+0.5 & STC (top-$k$ + EF) & $0.8282 \pm 0.0034$ & $0.8494 \pm 0.0037$ & $0.8656 \pm 0.0014$ & $0.8805 \pm 0.0018$ \\
+0.5 & PoC & $0.8343 \pm 0.0039$ & $0.8519 \pm 0.0032$ & $0.8701 \pm 0.0027$ & $0.8814 \pm 0.0017$ \\
+0.5 & DeadlineFed & $0.8323 \pm 0.0039$ & $0.8450 \pm 0.0040$ & $0.8577 \pm 0.0017$ & $0.8687 \pm 0.0042$ \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Wall-clock budget: test accuracy of the last logged round with simulated wall-clock $\le T$ (acc@$T$, step convention; no interpolation), mean $\pm$ s.d. over five paired seeds. $^\dagger$ marks cells where at least one seed was censored at $T$ (its run ended before $T$; its final accuracy is carried forward). $R_{\mathrm{cap}}$ is the round cap of each strategy and is not a comparison criterion.}
+\label{tab:wallclock}
+\begin{tabular}{lccccc}
+\toprule
+Dataset & $\alpha$ & Strategy & acc@300 s & acc@600 s & acc@1200 s & acc@2400 s \\
+\midrule
+FashionMNIST & 0.1 & FedAvg & $0.7345 \pm 0.0185$ & $0.7603 \pm 0.0296$ & $0.7864 \pm 0.0398$ & $0.8302 \pm 0.0124$ \\
+FashionMNIST & 0.1 & FedProx & $0.7355 \pm 0.0197$ & $0.7616 \pm 0.0304$ & $0.7865 \pm 0.0364$ & $0.8312 \pm 0.0141$ \\
+FashionMNIST & 0.1 & STC (top-$k$ + EF) & $0.7623 \pm 0.0331$ & $0.7824 \pm 0.0335$ & $0.8012 \pm 0.0242$ & $0.8313 \pm 0.0202$ \\
+FashionMNIST & 0.1 & PoC & $0.7176 \pm 0.0388$ & $0.7582 \pm 0.0286$ & $0.8061 \pm 0.0240$ & $0.8180 \pm 0.0139$ \\
+FashionMNIST & 0.1 & DeadlineFed & $0.7999 \pm 0.0222$ & $0.8168 \pm 0.0172$ & $0.8272 \pm 0.0033$ & $0.8474 \pm 0.0086$ \\
+FashionMNIST & 0.1 & Oort-style (adapted) & $0.7571 \pm 0.0375$ & $0.8044 \pm 0.0251$ & $0.8119 \pm 0.0176$ & $0.8304 \pm 0.0458$ \\
+\cmidrule(lr){2-7}
+FashionMNIST & 0.5 & FedAvg & $0.7986 \pm 0.0141$ & $0.8317 \pm 0.0049$ & $0.8272 \pm 0.0378$ & $0.8647 \pm 0.0039$ \\
+FashionMNIST & 0.5 & FedProx & $0.7970 \pm 0.0138$ & $0.8309 \pm 0.0053$ & $0.8273 \pm 0.0369$ & $0.8647 \pm 0.0042$ \\
+FashionMNIST & 0.5 & STC (top-$k$ + EF) & $0.8087 \pm 0.0119$ & $0.8314 \pm 0.0067$ & $0.8523 \pm 0.0073$ & $0.8705 \pm 0.0077$ \\
+FashionMNIST & 0.5 & PoC & $0.8003 \pm 0.0120$ & $0.8184 \pm 0.0153$ & $0.8412 \pm 0.0176$ & $0.8599 \pm 0.0060$ \\
+FashionMNIST & 0.5 & DeadlineFed & $0.8438 \pm 0.0048$ & $0.8525 \pm 0.0049$ & $0.8569 \pm 0.0119$ & $0.8677 \pm 0.0042$ \\
+FashionMNIST & 0.5 & Oort-style (adapted) & $0.8295 \pm 0.0061$ & $0.8447 \pm 0.0091$ & $0.8652 \pm 0.0037$ & $0.8709 \pm 0.0048$ \\
+\midrule
+CIFAR-10 & 0.1 & FedAvg & $0.1498 \pm 0.0334$ & $0.2060 \pm 0.0198$ & $0.2642 \pm 0.0366$ & $0.2954 \pm 0.0408$ \\
+CIFAR-10 & 0.1 & FedProx & $0.1480 \pm 0.0301$ & $0.2050 \pm 0.0179$ & $0.2646 \pm 0.0360$ & $0.2950 \pm 0.0395$ \\
+CIFAR-10 & 0.1 & STC (top-$k$ + EF) & $0.1802 \pm 0.0243$ & $0.2557 \pm 0.0409$ & $0.2906 \pm 0.0501$ & $0.3274 \pm 0.0300$ \\
+CIFAR-10 & 0.1 & PoC & $0.1593 \pm 0.0321$ & $0.1911 \pm 0.0560$ & $0.2452 \pm 0.0186$ & $0.2763 \pm 0.0560$ \\
+CIFAR-10 & 0.1 & DeadlineFed & $0.3056 \pm 0.0229$ & $0.3134 \pm 0.0134$ & $0.3147 \pm 0.0161$ & $0.3212 \pm 0.0147$ \\
+CIFAR-10 & 0.1 & Oort-style (adapted) & $0.2110 \pm 0.0385$ & $0.2192 \pm 0.0225$ & $0.3091 \pm 0.0368$ & $0.3495 \pm 0.0710$ \\
+\cmidrule(lr){2-7}
+CIFAR-10 & 0.5 & FedAvg & $0.2220 \pm 0.0315$ & $0.2488 \pm 0.0333$ & $0.3389 \pm 0.0237$ & $0.3765 \pm 0.0379$ \\
+CIFAR-10 & 0.5 & FedProx & $0.2214 \pm 0.0304$ & $0.2458 \pm 0.0326$ & $0.3359 \pm 0.0232$ & $0.3747 \pm 0.0378$ \\
+CIFAR-10 & 0.5 & STC (top-$k$ + EF) & $0.2365 \pm 0.0346$ & $0.3154 \pm 0.0243$ & $0.3504 \pm 0.0195$ & $0.4147 \pm 0.0118$ \\
+CIFAR-10 & 0.5 & PoC & $0.2119 \pm 0.0268$ & $0.2410 \pm 0.0295$ & $0.3150 \pm 0.0179$ & $0.3654 \pm 0.0215$ \\
+CIFAR-10 & 0.5 & DeadlineFed & $0.3750 \pm 0.0193$ & $0.3736 \pm 0.0139$ & $0.3751 \pm 0.0160$ & $0.3768 \pm 0.0183$ \\
+CIFAR-10 & 0.5 & Oort-style (adapted) & $0.2575 \pm 0.0174$ & $0.2838 \pm 0.0244$ & $0.3896 \pm 0.0093$ & $0.4330 \pm 0.0117$ \\
+\bottomrule\end{tabular}\end{table}
+\noindent\footnotesize Censored cells: none.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Paired differences (baseline $-$ DeadlineFed) at the common wall-clock budgets, mean $\pm$ s.d. over five paired seeds, with $k/5$ = number of seeds with a positive difference. The main comparison is the common-coverage $T=2400$~s column; the final-round difference ($\Delta_{\mathrm{final}}$) is shown for reference only (round caps differ) and is not used in the main comparison. Exact two-sided sign-test $p$ after dropping ties ($n$ = wins + losses): with no ties, $k=5$ or $0$ gives $p=0.0625$, $k=4$ or $1$ gives $p=0.375$, $k=3$ or $2$ gives $p=1$; with one tie ($n=4$) three wins and one loss give $p=0.625$ (FashionMNIST $\alpha=0.5$, STC at $T=2400$~s: 3 wins, 1 tie, 1 loss).}
+\label{tab:paired}
+\begin{tabular}{llcccccc}
+\toprule
+Dataset & $\alpha$ & Baseline & $\\Delta$@300 s & $\\Delta$@600 s & $\\Delta$@1200 s & $\\Delta$@2400 s & $\\Delta_{\\mathrm{final}}$ \\
+\midrule
+FashionMNIST & 0.1 & FedAvg & $-0.0655 \pm 0.0382$ (0/5) & $-0.0565 \pm 0.0316$ (0/5) & $-0.0407 \pm 0.0409$ (0/5) & $-0.0172 \pm 0.0174$ (1/5) & $-0.0101 \pm 0.0161$ (1/5) \\
+FashionMNIST & 0.1 & FedProx & $-0.0644 \pm 0.0380$ (0/5) & $-0.0552 \pm 0.0321$ (0/5) & $-0.0407 \pm 0.0375$ (0/5) & $-0.0162 \pm 0.0196$ (1/5) & $-0.0088 \pm 0.0130$ (1/5) \\
+FashionMNIST & 0.1 & STC (top-$k$ + EF) & $-0.0376 \pm 0.0368$ (1/5) & $-0.0343 \pm 0.0399$ (1/5) & $-0.0260 \pm 0.0232$ (1/5) & $-0.0161 \pm 0.0221$ (1/5) & $-0.0131 \pm 0.0128$ (1/5) \\
+FashionMNIST & 0.1 & PoC & $-0.0824 \pm 0.0235$ (0/5) & $-0.0586 \pm 0.0441$ (0/5) & $-0.0210 \pm 0.0209$ (1/5) & $-0.0294 \pm 0.0137$ (0/5) & $-0.0343 \pm 0.0477$ (1/5) \\
+FashionMNIST & 0.1 & Oort-style (adapted) & $-0.0428 \pm 0.0448$ (1/5) & $-0.0124 \pm 0.0265$ (1/5) & $-0.0152 \pm 0.0194$ (1/5) & $-0.0170 \pm 0.0458$ (3/5) & $-0.0119 \pm 0.0344$ (2/5) \\
+\cmidrule(lr){2-8}
+FashionMNIST & 0.5 & FedAvg & $-0.0452 \pm 0.0151$ (0/5) & $-0.0208 \pm 0.0065$ (0/5) & $-0.0297 \pm 0.0434$ (1/5) & $-0.0029 \pm 0.0052$ (1/5) & $+0.0014 \pm 0.0077$ (2/5) \\
+FashionMNIST & 0.5 & FedProx & $-0.0469 \pm 0.0146$ (0/5) & $-0.0216 \pm 0.0062$ (0/5) & $-0.0296 \pm 0.0425$ (1/5) & $-0.0029 \pm 0.0052$ (1/5) & $+0.0005 \pm 0.0075$ (1/5) \\
+FashionMNIST & 0.5 & STC (top-$k$ + EF) & $-0.0351 \pm 0.0099$ (0/5) & $-0.0211 \pm 0.0046$ (0/5) & $-0.0046 \pm 0.0064$ (1/5) & $+0.0028 \pm 0.0059$ (3/5) & $-0.0020 \pm 0.0090$ (2/5) \\
+FashionMNIST & 0.5 & PoC & $-0.0436 \pm 0.0099$ (0/5) & $-0.0341 \pm 0.0121$ (0/5) & $-0.0157 \pm 0.0251$ (1/5) & $-0.0077 \pm 0.0044$ (0/5) & $-0.0011 \pm 0.0107$ (3/5) \\
+FashionMNIST & 0.5 & Oort-style (adapted) & $-0.0143 \pm 0.0085$ (0/5) & $-0.0078 \pm 0.0133$ (3/5) & $+0.0083 \pm 0.0138$ (3/5) & $+0.0032 \pm 0.0051$ (4/5) & $+0.0063 \pm 0.0079$ (3/5) \\
+\midrule
+CIFAR-10 & 0.1 & FedAvg & $-0.1558 \pm 0.0147$ (0/5) & $-0.1074 \pm 0.0249$ (0/5) & $-0.0505 \pm 0.0420$ (0/5) & $-0.0259 \pm 0.0463$ (2/5) & $+0.0764 \pm 0.0337$ (5/5) \\
+CIFAR-10 & 0.1 & FedProx & $-0.1576 \pm 0.0186$ (0/5) & $-0.1085 \pm 0.0234$ (0/5) & $-0.0501 \pm 0.0399$ (0/5) & $-0.0263 \pm 0.0451$ (2/5) & $+0.0756 \pm 0.0326$ (5/5) \\
+CIFAR-10 & 0.1 & STC (top-$k$ + EF) & $-0.1254 \pm 0.0398$ (0/5) & $-0.0577 \pm 0.0361$ (0/5) & $-0.0241 \pm 0.0464$ (2/5) & $+0.0061 \pm 0.0194$ (3/5) & $+0.0675 \pm 0.0336$ (5/5) \\
+CIFAR-10 & 0.1 & PoC & $-0.1463 \pm 0.0504$ (0/5) & $-0.1223 \pm 0.0539$ (0/5) & $-0.0695 \pm 0.0119$ (0/5) & $-0.0449 \pm 0.0657$ (1/5) & $+0.0359 \pm 0.0692$ (3/5) \\
+CIFAR-10 & 0.1 & Oort-style (adapted) & $-0.0946 \pm 0.0416$ (0/5) & $-0.0942 \pm 0.0263$ (0/5) & $-0.0056 \pm 0.0313$ (2/5) & $+0.0283 \pm 0.0647$ (3/5) & $+0.0491 \pm 0.0311$ (5/5) \\
+\cmidrule(lr){2-8}
+CIFAR-10 & 0.5 & FedAvg & $-0.1530 \pm 0.0486$ (0/5) & $-0.1248 \pm 0.0358$ (0/5) & $-0.0361 \pm 0.0376$ (0/5) & $-0.0003 \pm 0.0501$ (3/5) & $+0.1069 \pm 0.0301$ (5/5) \\
+CIFAR-10 & 0.5 & FedProx & $-0.1536 \pm 0.0473$ (0/5) & $-0.1278 \pm 0.0349$ (0/5) & $-0.0391 \pm 0.0370$ (0/5) & $-0.0021 \pm 0.0496$ (3/5) & $+0.1051 \pm 0.0282$ (5/5) \\
+CIFAR-10 & 0.5 & STC (top-$k$ + EF) & $-0.1385 \pm 0.0433$ (0/5) & $-0.0582 \pm 0.0359$ (0/5) & $-0.0246 \pm 0.0305$ (1/5) & $+0.0379 \pm 0.0264$ (5/5) & $+0.1023 \pm 0.0297$ (5/5) \\
+CIFAR-10 & 0.5 & PoC & $-0.1631 \pm 0.0276$ (0/5) & $-0.1326 \pm 0.0269$ (0/5) & $-0.0601 \pm 0.0217$ (0/5) & $-0.0114 \pm 0.0302$ (2/5) & $+0.0922 \pm 0.0315$ (5/5) \\
+CIFAR-10 & 0.5 & Oort-style (adapted) & $-0.1175 \pm 0.0118$ (0/5) & $-0.0898 \pm 0.0226$ (0/5) & $+0.0145 \pm 0.0176$ (4/5) & $+0.0562 \pm 0.0273$ (5/5) & $+0.0576 \pm 0.0319$ (5/5) \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Time-to-target TTT($x$) in simulated wall-clock seconds: the simulated time of the first round whose test accuracy is at least $x$ (step evaluation), mean $\pm$ s.d. over five seeds. All seeds reach every target. Thresholds: FashionMNIST 0.80 (pre-registered) and 0.85 (supplementary); CIFAR-10 0.25 and 0.30.}
+\label{tab:ttt}
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{2}{c}{FashionMNIST} & \multicolumn{2}{c}{CIFAR-10 (P1)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$\alpha$ & Strategy & TTT(0.80) & TTT(0.85) & TTT(0.25) & TTT(0.30) \\
+0.1 & FedAvg & $601.2 \pm 126.1$ & $2351.3 \pm 386.4$ & $992.1 \pm 264.7$ & $1409.2 \pm 584.1$ \\
+0.1 & FedProx & $661.8 \pm 196.4$ & $2425.9 \pm 481.7$ & $1049.2 \pm 272.3$ & $1448.3 \pm 530.0$ \\
+0.1 & STC (top-$k$ + EF) & $443.0 \pm 113.5$ & $1813.5 \pm 362.2$ & $619.4 \pm 181.5$ & $882.7 \pm 319.5$ \\
+0.1 & PoC & $612.0 \pm 132.9$ & $2627.5 \pm 531.2$ & $761.0 \pm 233.7$ & $1680.9 \pm 406.3$ \\
+0.1 & DeadlineFed & $141.4 \pm 50.9$ & $906.8 \pm 142.7$ & $97.4 \pm 41.8$ & $258.1 \pm 209.7$ \\
+0.1 & Oort-style (adapted) & $286.6 \pm 42.2$ & $1121.9 \pm 191.2$ & $466.8 \pm 161.1$ & $820.6 \pm 170.0$ \\
+\midrule
+0.5 & FedAvg & $229.4 \pm 42.7$ & $998.2 \pm 158.5$ & $468.6 \pm 183.4$ & $779.1 \pm 229.7$ \\
+0.5 & FedProx & $245.2 \pm 40.5$ & $1060.1 \pm 95.8$ & $489.3 \pm 156.5$ & $794.0 \pm 229.9$ \\
+0.5 & STC (top-$k$ + EF) & $179.9 \pm 29.2$ & $788.0 \pm 110.3$ & $294.9 \pm 93.7$ & $492.9 \pm 120.6$ \\
+0.5 & PoC & $252.2 \pm 78.8$ & $1048.1 \pm 265.3$ & $482.9 \pm 168.5$ & $902.9 \pm 413.0$ \\
+0.5 & DeadlineFed & $49.1 \pm 11.0$ & $315.6 \pm 61.6$ & $29.2 \pm 6.4$ & $55.5 \pm 14.4$ \\
+0.5 & Oort-style (adapted) & $153.4 \pm 21.7$ & $540.5 \pm 72.4$ & $174.2 \pm 32.9$ & $510.3 \pm 99.7$ \\
+\bottomrule\end{tabular}\end{table}
+\end{document}

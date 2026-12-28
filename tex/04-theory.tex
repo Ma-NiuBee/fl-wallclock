@@ -1,0 +1,168 @@
+\section{DeadlineFed as a case study}\label{sec:algo}
+\subsection{Selection and compression}\label{sec:scheduler}
+We distinguish a round deadline $\tau$, a total modeled time budget $T$, and a number of rounds $N$. The scheduler has access to the static profiles and to labeled proxy examples from every nonempty client. Let $\ell_i$ denote the mean proxy cross-entropy at the current model. We abbreviate $q_i^{\max}(\tau)$ as $q_i^*$. For these even model sizes, $B(0.5)=B(1)=4P$, so feasibility at 0.5 always implies selection of ratio 1 if that client participates. The score favors large, high-loss clients with short predicted durations. It is a heuristic; any selection from the feasible set with feasible payloads gives the same timing implication.
+
+\begin{algorithm}[htbp]
+\caption{DeadlineFed, one round (descent-vector convention)}\label{alg:deadlinefed}
+\begin{algorithmic}[1]
+\Require Model $w_t$, active clients $\mathcal A$, profiles, residuals $e_t^i$ (initially zero), $K$, $\tau>0$, step size $\eta_l$ and grid $\mathcal Q$ from Section~\ref{sec:problem}.
+\State Evaluate $\ell_i$ for all $i\in\mathcal A$. Compute feasible grid points using $T_i(q)$.
+\State Let $\mathcal F_t$ be the clients with at least one feasible point.
+\If{$\mathcal F_t=\varnothing$}
+  \State Set $S_t=\{\arg\min_{i\in\mathcal A}(c_i+d_i)\}$ and $q_{t,i}=\min\mathcal Q$ for its member. Flag fallback.
+\Else
+  \For{$i\in\mathcal F_t$}
+    \State $q_i^*=\max\{q\in\mathcal Q:T_i(q)\le\tau\}$; $z_i=(\ell_i+10^{-6})n_i/T_i(q_i^*)$.
+  \EndFor
+  \State Take the $\min(K,|\mathcal F_t|)$ highest scores (stable order); assign $q_{t,i}=q_i^*$.
+\EndIf
+\For{$i\in S_t$}
+  \State Download $w_t$ ($4P$ bytes). Run one shuffled epoch of $E_i=\lceil n_i/32\rceil$ SGD steps.
+  \State $\Delta_t^i=w_t-w_{t,i,E_i}$, where $w_{t,i,0}=w_t$.
+  \If{$q_{t,i}=1$}
+    \State Send $\widetilde\Delta_t^i=\Delta_t^i$ ($4P$ bytes); clear the residual.
+  \Else
+    \State $v=\Delta_t^i+e_t^i$; $k_i=\max(1,\mathrm{round}(q_{t,i}P))$.
+    \State Send $\widetilde\Delta_t^i=\mathrm{Top}_{k_i}(v)$ ($8k_i$ bytes); set $e_{t+1}^i=v-\widetilde\Delta_t^i$.
+  \EndIf
+\EndFor
+\State Preserve idle residuals. Set $a_{ti}=n_i/\sum_{j\in S_t} n_j$ for selected clients.
+\State $w_{t+1}=w_t-\sum_{i\in S_t}a_{ti}\widetilde\Delta_t^i$.
+\end{algorithmic}
+\end{algorithm}
+
+The code adds local-minus-global increments; we subtract their negatives, including the corresponding residuals, with the same support and tie rule. Byte counts describe the modeled payload, not the in-memory tensor. The implementation compares upload time with the positive remaining budget plus $10^{-9}$ s. Its fallback minimizes compute plus download, without the upload term. We state exact-arithmetic inequalities below and give the numerical tolerance separately.
+
+\subsection{A conditional stationarity bound with unequal local work}\label{sec:theory}
+The analysis separates a deterministic timing fact from a conditional optimization bound. Neither predicts a test-accuracy crossover. We condition on a fixed partition and profiles; expectations below concern training and any selection randomness. Let $F_i$ be the empirical mean loss at client $i$, $p_i=n_i/\sum_{j\in\mathcal A}n_j$ and $F=\sum_{i\in\mathcal A}p_iF_i$. Sums over selected clients below are over $S_t$. Write $g_{tik}(w)$ for the mean gradient of batch $k$ evaluated at $w$, $0\le k<E_i$, and set
+\begin{align}
+ m_t&=\sum_i a_{ti} E_i, & h_t&=\eta_l m_t, & \lambda_{ti}&=a_{ti} E_i/m_t,\label{eq:scale}\\
+ \bar g_{ti}&=E_i^{-1}\sum_{k=0}^{E_i-1}g_{tik}(w_{t,i,k}), &
+ d_t&=\sum_i\lambda_{ti}\bar g_{ti}, & \xi_t&=\sum_i a_{ti}(e_t^i-e_{t+1}^i).\notag
+\end{align}
+With fixed profiles, budget and grid, a client's maximal ratio is fixed whenever it participates. A dense client therefore never enters a round with a nonzero residual. In this regime the identity $\widetilde\Delta_t^i=\Delta_t^i+e_t^i-e_{t+1}^i$ holds on both branches. Consequently
+\begin{equation}\label{eq:update}
+ w_{t+1}=w_t-\eta_l\sum_i a_{ti} E_i\bar g_{ti}-\xi_t=w_t-h_t d_t-\xi_t .
+\end{equation}
+The direction weights $\lambda_{ti}$ generally differ from the aggregation weights $a_{ti}$. Scaling the latter direction by $\eta_l\max_i E_i$ would change the update. If ratios can switch from sparse to dense, clearing a nonzero residual discards it; Eq.~\eqref{eq:update} then needs an extra term or a different dense branch. Under H5(a) and the maximal-feasible-ratio rule in H5(b$'$), each client's ratio is fixed across visits, excluding such switches.
+
+\paragraph{Conditions.} Let $\mathcal H_t$ include the entire past, residuals, model, proxy feedback, selection randomness and all decisions for round $t$, before drawing its local permutations. Write $\mathbb E_t$ for conditional expectation given $\mathcal H_t$.
+\begin{itemize}
+\item \textbf{H1.} Each $F_i$ has an $L$-Lipschitz gradient, $L>0$, and $F_* = \inf F> -\infty$.
+\item \textbf{H2.} (a) Conditional on $\mathcal H_t$, each selected client uses a fresh uniform permutation of its examples, partitioned into batches of 32 with a possibly shorter final batch. (b) Each possible batch gradient is $L_b$-Lipschitz along the compared points. (c) $\mathbb E_t\|g_{tik}(w_{t,i,k})\|^2\le G_b^2$ for each local step. (d) At round starts, $\|\nabla F_i(w_t)-\nabla F(w_t)\|\le G$ and the finite-population mean squared deviation of individual gradients from $\nabla F_i(w_t)$ is at most $V^2$. (e) For the variance reduction across clients, assume conditionally independent permutations across clients. A weaker sufficient condition is $\mathbb E_t\langle\nu_{ti},\nu_{tj}\rangle=0$ for distinct selected clients, where $\nu_{ti}$ denotes the centered frozen average defined below. In the notation of Lemma~\ref{lem:noise}, it suffices that $\mathbb E_t\langle B_i-\mu_i,B_j-\mu_j\rangle=0$. We also give the bound without (e).
+\item \textbf{H3.} Residuals start at zero and persist when idle. On selected updates the residual identity above holds, and $\|C(v)-v\|\le\kappa\|v\|$ for a deterministic $0\le\kappa<1$. For top-$k$, the largest $k$ squared entries contain at least $k/P$ of the squared norm; hence one may take $\kappa^2=1-k_{\min}/P$ where $k_{\min}$ is a deterministic lower bound on retained coordinates. On this grid we use $k_{\min}=\mathrm{round}(0.001P)$. Dense transmission has zero deviation.
+\item \textbf{H4.} Use a constant $\eta_l>0$ and deterministic bounds $1\le E_-\le E_i\le E_+$ on potentially selected clients. Put $h_-=\eta_l E_-$, $h_+=\eta_l E_+$ and require $L h_+\le 1/2$.
+\item \textbf{H5.} (a) Active set, profiles, local sizes, grid and deadline are fixed. (b$'$) $\mathcal F_t\ne\varnothing$, $S_t\subseteq\mathcal F_t$, $|S_t|=\min(K,|\mathcal F_t|)$, and $q_{t,i}=q_i^*$ on $S_t$. (c) Fallback is excluded. (d) $S_t,a_{ti},\lambda_{ti},h_t$ and ratios are $\mathcal H_t$-measurable. Fewer than $K$ participants are allowed.
+\end{itemize}
+
+H4 is unverified for the experiments. At $\eta_l=0.05$ the largest local step counts among clients eligible under the three-second deadline were 92 on FashionMNIST ($\alpha=0.1$, seed 1) and 47 on CIFAR-10 ($\alpha=0.1$, seed 0). With these choices of $E_+$, $h_+$ is 4.6 and 2.35, respectively. H4 would require $L\le 1/(2h_+)$, with cutoffs of approximately 0.109 and 0.213. We did not estimate $L$.
+
+\begin{proposition}[Modeled time by construction]\label{prop:timing}
+Under H5(b$'$)--(c), $\tau_t\le\tau$ and $W_N\le N\tau$. With the code tolerance the corresponding bounds are $\tau+10^{-9}$ s and $N(\tau+10^{-9})$ s, up to floating-point arithmetic.
+\end{proposition}
+\begin{proof}
+Each selected duration satisfies the defining inequality. Take the maximum, then sum over rounds. The result also holds with time-varying profiles if the same current predictions govern both admission and accounting. It makes no assertion about measured elapsed time.
+\end{proof}
+
+\paragraph{Decomposition.} With $g_t=\nabla F(w_t)$ define
+\begin{align*}
+ u_t&=\sum_i\lambda_{ti}\nabla F_i(w_t)-g_t,\\
+ r_t&=\sum_i\frac{\lambda_{ti}}{E_i}\sum_k [g_{tik}(w_{t,i,k})-g_{tik}(w_t)],\\
+ \nu_{ti}&=E_i^{-1}\sum_k g_{tik}(w_t)-\nabla F_i(w_t),\qquad \nu_t=\sum_i\lambda_{ti}\nu_{ti}.
+\end{align*}
+Then $d_t=g_t+u_t+r_t+\nu_t$. Here $u_t$ contains both participation and local-work reweighting. Even full participation need not remove it. Freezing the comparison gradients at $w_t$ avoids assuming conditional unbiasedness at successive, data-dependent local iterates.
+
+\begin{lemma}[One-step descent]\label{lem:descent}
+If $\mathbb E_t\nu_t=0$, put $z_t=u_t+r_t+\xi_t/h_t$. Under H1 and H4,
+\begin{equation}\label{eq:descent}
+ \mathbb E_t F(w_{t+1})\le F(w_t)-\tfrac{h_t}{2}\|g_t\|^2
+ +\tfrac{h_t}{2}\mathbb E_t\|z_t\|^2+Lh_t^2\mathbb E_t\|\nu_t\|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $x_t=g_t+z_t$. Smoothness gives a linear term $-h_t\langle g_t,x_t+\nu_t\rangle$ and remainder at most $Lh_t^2(\|x_t\|^2+\|\nu_t\|^2)$. Only $\langle g_t,\nu_t\rangle$ is dropped in conditional expectation. Use $-2\langle g_t,x_t\rangle=-\|g_t\|^2-\|x_t\|^2+\|z_t\|^2$ and $Lh_t\le1/2$. No orthogonality between noise, drift and compression is needed.
+\end{proof}
+
+\begin{lemma}[Residual energy under adaptive participation]\label{lem:ef}
+Let $A=\kappa/(1-\kappa)$. For any finite horizon $N$,
+\begin{align}
+ \sum_{t<N}\mathbb E\frac{\|\xi_t\|^2}{h_t}
+ &\le 4 A^2\eta_l G_b^2\sum_{t<N}\mathbb E\sum_{i\in S_t}E_i
+ \le 4 A^2 N K h_+ G_b^2 .\label{eq:energy}
+\end{align}
+\end{lemma}
+\begin{proof}
+Fix a realized trajectory. For each client index its visits by $j=1,\ldots,J$; let $b_j$ denote its post-visit residual norm and $D_j$ its local update norm. Idle steps leave residuals fixed, so $b_0=0$ and $b_j\le\sum_{l=1}^j\kappa^{j-l+1}D_l$. Weighted Cauchy--Schwarz gives $b_j^2\le A\sum_{l\le j}\kappa^{j-l+1}D_l^2$. Summing the geometric weights over $j$ yields $\sum_j b_j^2\le A^2\sum_jD_j^2$. Hence the sum of squared residual changes is at most $4A^2\sum_jD_j^2$. By Jensen and $a_{ti}/h_t\le1/(\eta_l E_i)$,
+\[
+ \sum_{t<N}\frac{\|\xi_t\|^2}{h_t}
+ \le\sum_{t<N}\sum_{i\in S_t}\frac{\|e_t^i-e_{t+1}^i\|^2}{\eta_l E_i}
+ \le 4A^2\sum_{t<N}\sum_{i\in S_t}\frac{\|\Delta_t^i\|^2}{\eta_l E_i} .
+\]
+The denominator is constant across visits of a given client. Return to chronological time and use $\mathbb E_t\|\Delta_t^i\|^2\le\eta_l^2 E_i^2G_b^2$ on selection by H2(c) and Jensen. This pathwise argument never factors a random weight out of an unconditional expectation or conditions on future visits.
+\end{proof}
+
+\begin{lemma}[Drift and frozen-epoch noise]\label{lem:noise}
+Write $b_i=n_i-32(E_i-1)\in\{1,\ldots,32\}$ and define
+\[
+ v_i^2=\left(\frac{1-b_i/32}{E_i}\right)^2
+ \frac{n_i-b_i}{b_i(n_i-1)} V^2\quad(n_i>1),\qquad v_i^2=0\quad(n_i=1).
+\]
+Under H2 and H5(d), $\|u_t\|^2\le G^2$, $\mathbb E_t\nu_t=0$, and
+\begin{align*}
+ \mathbb E_t\|r_t\|^2 &\le D_t:=L_b^2\eta_l^2 G_b^2\sum_i\lambda_{ti}(E_i-1)(2E_i-1)/6,\\
+ \mathbb E_t\|\nu_t\|^2 &\le V_t:=\sum_i\lambda_{ti}^2 v_i^2 .
+\end{align*}
+Without H2(e) one may instead take $V_t=\sum_i\lambda_{ti}v_i^2$.
+\end{lemma}
+\begin{proof}
+Jensen's inequality for the squared norm gives the first bound. The expected squared displacement at local step $k$, conditional on $\mathcal H_t$, is at most $\eta_l^2 k^2 G_b^2$ by Cauchy--Schwarz. Apply H2(b), Jensen over clients and steps, and $E_i^{-1}\sum_{k=0}^{E_i-1}k^2=(E_i-1)(2E_i-1)/6$.
+
+Let $B_i$ be the last batch's mean gradient at $w_t$ and $\mu_i=\nabla F_i(w_t)$. All full batches combined have gradient sum $n_i\mu_i-b_i B_i$ over their examples. Thus $\nu_{ti}=(1-b_i/32)(B_i-\mu_i)/E_i$. The last batch is a uniform subset given $\mathcal H_t$. For centered example gradients $z_j$ the inclusion probabilities are $b_i/n_i$ and $b_i(b_i-1)/(n_i(n_i-1))$ for one and two distinct indices. Expanding the squared subset mean and using $\sum_{j\ne l}\langle z_j,z_l\rangle=-\sum_j\|z_j\|^2$ yields the displayed finite-population factor. The singleton case is exact. Conditional centering and H2(e) remove cross-client inner products; Jensen gives the alternative. A full last batch eliminates this noise, not the local drift.
+\end{proof}
+
+\begin{lemma}[Accumulation]\label{lem:sum}
+Let $\Delta_F=F(w_0)-F_*$, with fixed $w_0$. Then
+\begin{align*}
+ \sum_{t<N}\mathbb E[h_t\|g_t\|^2]
+ &\le 2\Delta_F+\sum_{t<N}\mathbb E\left[3h_t(\|u_t\|^2+D_t)+2Lh_t^2 V_t\right]
+ +12A^2 N K h_+ G_b^2 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Apply $\|z_t\|^2\le3(\|u_t\|^2+\|r_t\|^2+\|\xi_t\|^2/h_t^2)$ in Lemma~\ref{lem:descent}. Double and sum, take expectations, telescope $F$, and apply Lemmas~\ref{lem:ef} and~\ref{lem:noise}.
+\end{proof}
+
+\begin{theorem}[Finite-horizon stationarity]\label{thm:main}
+Under H1--H5, set $D_+=L_b^2\eta_l^2G_b^2(E_+-1)(2E_+-1)/6$, $V_+=\max_{i\in\mathcal A}v_i^2$ and
+\[
+ B=\frac{h_+}{h_-}\left[3(G^2+D_+)+2Lh_+V_++12 A^2 K G_b^2\right].
+\]
+For each deterministic integer $N\ge1$,
+\begin{equation}\label{eq:stationarity}
+ \frac{1}{N}\sum_{t=0}^{N-1}\mathbb E\|\nabla F(w_t)\|^2
+ \le \frac{2\Delta_F}{N h_-}+B .
+\end{equation}
+\end{theorem}
+\begin{proof}
+In Lemma~\ref{lem:sum}, bound the left side below by $h_-\sum_t\mathbb E\|g_t\|^2$. Use $h_t\le h_+$, $D_t\le D_+$ and $V_t\le V_+$ on the right and divide by $Nh_-$. No random step size is replaced by its expectation.
+\end{proof}
+
+\begin{corollary}[A sufficient modeled budget]\label{cor:wall}
+For $\epsilon>B$ let $N_\epsilon=\max\{1,\lceil2\Delta_F/[h_-(\epsilon-B)]\rceil\}$. A modeled budget of $N_\epsilon\tau$ suffices in exact arithmetic for the expected squared gradient norm of an independently uniform iterate among $w_0,\ldots,w_{N_\epsilon-1}$ to be at most $\epsilon$.
+\end{corollary}
+\begin{proof}
+Average over the independent index in Theorem~\ref{thm:main} and apply Proposition~\ref{prop:timing}. For the numerical rule replace $\tau$ by $\tau+10^{-9}$ s.
+\end{proof}
+
+\subsection{Interpretation and costs}\label{sec:cost}
+The theory does not explain the empirical ordering. Equation~\eqref{eq:stationarity} concerns a random iterate and the training objective. It gives neither a last-checkpoint test accuracy nor the first time a test target is reached. $B$ bounds error terms from above; it is not an irreducible error. Changing the deadline may change the eligible clients, work bounds, and contraction factor. The bound provides no optimal deadline or calibrated deployment time.
+
+\paragraph{Numerical scope of the corollary.} For both models, the minimum grid ratio gives $A^2\approx4\times10^6$. With $K=10$, the term $12A^2KG_b^2$ is about $4.8\times10^8G_b^2$. Taking the conservative lower bound $E_-=1$ and the feasible maxima above gives $h_+/h_-=92$ and 47. The residual contribution alone to $B$ is then about $4.4\times10^{10}G_b^2$ on FashionMNIST and $2.25\times10^{10}G_b^2$ on CIFAR-10.
+
+For any selected client, the first batch is conditionally uniform by H2(a). Jensen's inequality and H2(c) give $\|\nabla F_i(w_t)\|^2=\|\mathbb E_t g_{ti0}(w_t)\|^2\le G_b^2$. H2(d) thus gives $\|\nabla F(w_t)\|^2\le 2G_b^2+2G^2$ at every round start, including initialization. With these grid constants $B\ge 2G_b^2+2G^2$ even before adding drift and noise. Every tolerance $\epsilon>B$ in Corollary~\ref{cor:wall} therefore already holds at initialization. The corollary gives no informative numerical time guarantee here. The decomposition distinguishes the sources of error, while Proposition~\ref{prop:timing} describes admission under the modeled clock.
+
+Each round requires one proxy forward pass per active client, at most $|\mathcal A||\mathcal Q|$ time checks, and $O(|\mathcal A|\log |\mathcal A|)$ comparisons for a full sort. Each sparse update needs a top-$k$ selection and a dense scan of $P$ coordinates. Aggregation of the dense representations in the simulator costs $O(|S_t|P)$. Modeled communication for selected clients is
+\[
+ 4P|S_t|+\sum_{i\in S_t}\big[4P\,\mathbf 1_{q_{t,i}=1}+8k_i\,\mathbf 1_{q_{t,i}<1}\big]\le 8P|S_t|\le 8PK
+\]
+for this grid and these even model sizes. A sparse ratio of $0.5$ costs as many bytes as dense transmission. Persistent residuals require at most $4P|\mathcal A|$ bytes in fp32, apart from models, proxy storage and temporary buffers. These accounting identities exclude proxy collection and server computation.

@@ -1,0 +1,33 @@
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{First-passage time in modeled seconds over the full log (mean $\pm$ sample standard deviation, $n=5$). Low/high targets are 0.80/0.85 for FashionMNIST (F) and 0.25/0.30 for CIFAR-10 (C). The lower panel divides comparator means by the DeadlineFed mean before rounding.}\label{tab:ttt}
+\begin{tabular}{lrrrr}\toprule
+Method & 0.1 low & 0.1 high & 0.5 low & 0.5 high \\ \midrule
+\multicolumn{5}{l}{\textit{FashionMNIST}}\\
+FedAvg & $601.2\pm126.1$ & $2351.3\pm386.4$ & $229.4\pm42.7$ & $998.2\pm158.5$ \\
+FedProx & $661.8\pm196.4$ & $2425.9\pm481.7$ & $245.2\pm40.5$ & $1060.1\pm95.8$ \\
+STC & $443.0\pm113.5$ & $1813.5\pm362.2$ & $179.9\pm29.2$ & $788.0\pm110.3$ \\
+PoC & $612.0\pm132.9$ & $2627.5\pm531.2$ & $252.2\pm78.8$ & $1048.1\pm265.3$ \\
+DeadlineFed & $141.4\pm50.9$ & $906.8\pm142.7$ & $49.1\pm11.0$ & $315.6\pm61.6$ \\
+Adapted Oort & $286.6\pm42.2$ & $1121.9\pm191.2$ & $153.4\pm21.7$ & $540.5\pm72.4$ \\
+\multicolumn{5}{l}{\textit{CIFAR-10}}\\
+FedAvg & $992.1\pm264.7$ & $1409.2\pm584.1$ & $468.6\pm183.4$ & $779.1\pm229.7$ \\
+FedProx & $1049.2\pm272.3$ & $1448.3\pm530.0$ & $489.3\pm156.5$ & $794.0\pm229.9$ \\
+STC & $619.4\pm181.5$ & $882.7\pm319.5$ & $294.9\pm93.7$ & $492.9\pm120.6$ \\
+PoC & $761.0\pm233.7$ & $1680.9\pm406.3$ & $482.9\pm168.5$ & $902.9\pm413.0$ \\
+DeadlineFed & $97.4\pm41.8$ & $258.1\pm209.7$ & $29.2\pm6.4$ & $55.5\pm14.4$ \\
+Adapted Oort & $466.8\pm161.1$ & $820.6\pm170.0$ & $174.2\pm32.9$ & $510.3\pm99.7$ \\
+\bottomrule\end{tabular}\par\medskip
+\begin{tabular}{lrrrrr}\toprule
+Set & $\alpha$ & Target & Fastest comparator & Fastest/D & STC/D \\ \midrule
+F & 0.1 & 0.8 & Adapted Oort & 2.03 & 3.13 \\
+F & 0.1 & 0.85 & Adapted Oort & 1.24 & 2.00 \\
+F & 0.5 & 0.8 & Adapted Oort & 3.13 & 3.67 \\
+F & 0.5 & 0.85 & Adapted Oort & 1.71 & 2.50 \\
+C & 0.1 & 0.25 & Adapted Oort & 4.79 & 6.36 \\
+C & 0.1 & 0.3 & Adapted Oort & 3.18 & 3.42 \\
+C & 0.5 & 0.25 & Adapted Oort & 5.96 & 10.09 \\
+C & 0.5 & 0.3 & STC & 8.88 & 8.88 \\
+\bottomrule\end{tabular}
+\end{table}
+

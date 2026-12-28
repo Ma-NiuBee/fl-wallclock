@@ -1,0 +1,36 @@
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Accuracy at the last checkpoint completed by each time budget. All 120 trajectories extend past 2400 modeled seconds. Entries are means and sample standard deviations across five seeds.}\label{tab:wallclock}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}\toprule
+$\alpha$ & Method & 300 s & 600 s & 1200 s & 2400 s \\ \midrule
+\multicolumn{6}{l}{\textit{FashionMNIST}}\\
+0.1 & FedAvg & $0.7345{\scriptstyle\,\pm\,}0.0185$ & $0.7603{\scriptstyle\,\pm\,}0.0296$ & $0.7864{\scriptstyle\,\pm\,}0.0398$ & $0.8302{\scriptstyle\,\pm\,}0.0124$ \\
+0.1 & FedProx & $0.7355{\scriptstyle\,\pm\,}0.0197$ & $0.7616{\scriptstyle\,\pm\,}0.0304$ & $0.7865{\scriptstyle\,\pm\,}0.0364$ & $0.8312{\scriptstyle\,\pm\,}0.0141$ \\
+0.1 & STC & $0.7623{\scriptstyle\,\pm\,}0.0331$ & $0.7824{\scriptstyle\,\pm\,}0.0335$ & $0.8012{\scriptstyle\,\pm\,}0.0242$ & $0.8313{\scriptstyle\,\pm\,}0.0202$ \\
+0.1 & PoC & $0.7176{\scriptstyle\,\pm\,}0.0388$ & $0.7582{\scriptstyle\,\pm\,}0.0286$ & $0.8061{\scriptstyle\,\pm\,}0.0240$ & $0.8180{\scriptstyle\,\pm\,}0.0139$ \\
+0.1 & DeadlineFed & $0.7999{\scriptstyle\,\pm\,}0.0222$ & $0.8168{\scriptstyle\,\pm\,}0.0172$ & $0.8272{\scriptstyle\,\pm\,}0.0033$ & $0.8474{\scriptstyle\,\pm\,}0.0086$ \\
+0.1 & Adapted Oort & $0.7571{\scriptstyle\,\pm\,}0.0375$ & $0.8044{\scriptstyle\,\pm\,}0.0251$ & $0.8119{\scriptstyle\,\pm\,}0.0176$ & $0.8304{\scriptstyle\,\pm\,}0.0458$ \\
+0.5 & FedAvg & $0.7986{\scriptstyle\,\pm\,}0.0141$ & $0.8317{\scriptstyle\,\pm\,}0.0049$ & $0.8272{\scriptstyle\,\pm\,}0.0378$ & $0.8647{\scriptstyle\,\pm\,}0.0039$ \\
+0.5 & FedProx & $0.7970{\scriptstyle\,\pm\,}0.0138$ & $0.8309{\scriptstyle\,\pm\,}0.0053$ & $0.8273{\scriptstyle\,\pm\,}0.0369$ & $0.8647{\scriptstyle\,\pm\,}0.0042$ \\
+0.5 & STC & $0.8087{\scriptstyle\,\pm\,}0.0119$ & $0.8314{\scriptstyle\,\pm\,}0.0067$ & $0.8523{\scriptstyle\,\pm\,}0.0073$ & $0.8705{\scriptstyle\,\pm\,}0.0077$ \\
+0.5 & PoC & $0.8003{\scriptstyle\,\pm\,}0.0120$ & $0.8184{\scriptstyle\,\pm\,}0.0153$ & $0.8412{\scriptstyle\,\pm\,}0.0176$ & $0.8599{\scriptstyle\,\pm\,}0.0060$ \\
+0.5 & DeadlineFed & $0.8438{\scriptstyle\,\pm\,}0.0048$ & $0.8525{\scriptstyle\,\pm\,}0.0049$ & $0.8569{\scriptstyle\,\pm\,}0.0119$ & $0.8677{\scriptstyle\,\pm\,}0.0042$ \\
+0.5 & Adapted Oort & $0.8295{\scriptstyle\,\pm\,}0.0061$ & $0.8447{\scriptstyle\,\pm\,}0.0091$ & $0.8652{\scriptstyle\,\pm\,}0.0037$ & $0.8709{\scriptstyle\,\pm\,}0.0048$ \\
+\multicolumn{6}{l}{\textit{CIFAR-10}}\\
+0.1 & FedAvg & $0.1498{\scriptstyle\,\pm\,}0.0334$ & $0.2060{\scriptstyle\,\pm\,}0.0198$ & $0.2642{\scriptstyle\,\pm\,}0.0366$ & $0.2954{\scriptstyle\,\pm\,}0.0408$ \\
+0.1 & FedProx & $0.1480{\scriptstyle\,\pm\,}0.0301$ & $0.2050{\scriptstyle\,\pm\,}0.0179$ & $0.2646{\scriptstyle\,\pm\,}0.0360$ & $0.2950{\scriptstyle\,\pm\,}0.0395$ \\
+0.1 & STC & $0.1802{\scriptstyle\,\pm\,}0.0243$ & $0.2557{\scriptstyle\,\pm\,}0.0409$ & $0.2906{\scriptstyle\,\pm\,}0.0501$ & $0.3274{\scriptstyle\,\pm\,}0.0300$ \\
+0.1 & PoC & $0.1593{\scriptstyle\,\pm\,}0.0321$ & $0.1911{\scriptstyle\,\pm\,}0.0560$ & $0.2452{\scriptstyle\,\pm\,}0.0186$ & $0.2763{\scriptstyle\,\pm\,}0.0560$ \\
+0.1 & DeadlineFed & $0.3056{\scriptstyle\,\pm\,}0.0229$ & $0.3134{\scriptstyle\,\pm\,}0.0134$ & $0.3147{\scriptstyle\,\pm\,}0.0161$ & $0.3212{\scriptstyle\,\pm\,}0.0147$ \\
+0.1 & Adapted Oort & $0.2110{\scriptstyle\,\pm\,}0.0385$ & $0.2192{\scriptstyle\,\pm\,}0.0225$ & $0.3091{\scriptstyle\,\pm\,}0.0368$ & $0.3495{\scriptstyle\,\pm\,}0.0710$ \\
+0.5 & FedAvg & $0.2220{\scriptstyle\,\pm\,}0.0315$ & $0.2488{\scriptstyle\,\pm\,}0.0333$ & $0.3389{\scriptstyle\,\pm\,}0.0237$ & $0.3765{\scriptstyle\,\pm\,}0.0379$ \\
+0.5 & FedProx & $0.2214{\scriptstyle\,\pm\,}0.0304$ & $0.2458{\scriptstyle\,\pm\,}0.0326$ & $0.3359{\scriptstyle\,\pm\,}0.0232$ & $0.3747{\scriptstyle\,\pm\,}0.0378$ \\
+0.5 & STC & $0.2365{\scriptstyle\,\pm\,}0.0346$ & $0.3154{\scriptstyle\,\pm\,}0.0243$ & $0.3504{\scriptstyle\,\pm\,}0.0195$ & $0.4147{\scriptstyle\,\pm\,}0.0118$ \\
+0.5 & PoC & $0.2119{\scriptstyle\,\pm\,}0.0268$ & $0.2410{\scriptstyle\,\pm\,}0.0295$ & $0.3150{\scriptstyle\,\pm\,}0.0179$ & $0.3654{\scriptstyle\,\pm\,}0.0215$ \\
+0.5 & DeadlineFed & $0.3750{\scriptstyle\,\pm\,}0.0193$ & $0.3736{\scriptstyle\,\pm\,}0.0139$ & $0.3751{\scriptstyle\,\pm\,}0.0160$ & $0.3768{\scriptstyle\,\pm\,}0.0183$ \\
+0.5 & Adapted Oort & $0.2575{\scriptstyle\,\pm\,}0.0174$ & $0.2838{\scriptstyle\,\pm\,}0.0244$ & $0.3896{\scriptstyle\,\pm\,}0.0093$ & $0.4330{\scriptstyle\,\pm\,}0.0117$ \\
+\bottomrule\end{tabular}% 
+}
+\end{table}
+
