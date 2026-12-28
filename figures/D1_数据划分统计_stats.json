@@ -1,0 +1,22 @@
+{
+  "0.1": {
+    "active_clients": 100,
+    "size_min": 19,
+    "size_median": 506.0,
+    "size_max": 2710,
+    "size_mean": 600.0,
+    "n_classes_present_per_client_median": 5.0,
+    "class_entropy_bits_median": 1.2600031207298232,
+    "max_class_share_median": 0.6325070325239703
+  },
+  "0.5": {
+    "active_clients": 100,
+    "size_min": 138,
+    "size_median": 546.0,
+    "size_max": 1226,
+    "size_mean": 600.0,
+    "n_classes_present_per_client_median": 9.0,
+    "class_entropy_bits_median": 2.4634780173923625,
+    "max_class_share_median": 0.36080791763171727
+  }
+}
