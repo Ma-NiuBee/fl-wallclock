@@ -1,0 +1,12 @@
+dataset,method,alpha,seed,original_dir,replayed_dir,fields_compared,rows_compared,prefix_end_round,mismatches
+FashionMNIST,deadline,0.1,0,results/a3_fmnist_deadline_a0.1_s0,results_v03/v03_a3_fmnist_deadline_a0.1_s0_r900,15,401,400,0
+FashionMNIST,deadline,0.1,1,results/a3_fmnist_deadline_a0.1_s1,results_v03/v03_a3_fmnist_deadline_a0.1_s1_r900,15,401,400,0
+FashionMNIST,deadline,0.1,2,results/a3_fmnist_deadline_a0.1_s2,results_v03/v03_a3_fmnist_deadline_a0.1_s2_r900,15,401,400,0
+FashionMNIST,deadline,0.1,3,results/a3_fmnist_deadline_a0.1_s3,results_v03/v03_a3_fmnist_deadline_a0.1_s3_r900,15,401,400,0
+FashionMNIST,deadline,0.1,4,results/a3_fmnist_deadline_a0.1_s4,results_v03/v03_a3_fmnist_deadline_a0.1_s4_r900,15,401,400,0
+FashionMNIST,oort,0.1,1,results/oort_fmnist_a0.1_s1,results_v03/v03_oort_fmnist_a0.1_s1_r480,15,401,400,0
+FashionMNIST,deadline,0.5,0,results/a3_fmnist_deadline_a0.5_s0,results_v03/v03_a3_fmnist_deadline_a0.5_s0_r900,15,401,400,0
+FashionMNIST,deadline,0.5,1,results/a3_fmnist_deadline_a0.5_s1,results_v03/v03_a3_fmnist_deadline_a0.5_s1_r900,15,401,400,0
+FashionMNIST,deadline,0.5,2,results/a3_fmnist_deadline_a0.5_s2,results_v03/v03_a3_fmnist_deadline_a0.5_s2_r900,15,401,400,0
+FashionMNIST,deadline,0.5,3,results/a3_fmnist_deadline_a0.5_s3,results_v03/v03_a3_fmnist_deadline_a0.5_s3_r900,15,401,400,0
+FashionMNIST,deadline,0.5,4,results/a3_fmnist_deadline_a0.5_s4,results_v03/v03_a3_fmnist_deadline_a0.5_s4_r900,15,401,400,0

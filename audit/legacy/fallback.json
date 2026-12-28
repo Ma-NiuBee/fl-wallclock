@@ -1,0 +1,178 @@
+{
+ "a3_fmnist_deadline_a0.1_s0": [
+  400,
+  2.9087
+ ],
+ "a3_fmnist_deadline_a0.1_s1": [
+  400,
+  2.9352
+ ],
+ "a3_fmnist_deadline_a0.1_s2": [
+  400,
+  2.9874
+ ],
+ "a3_fmnist_deadline_a0.1_s3": [
+  400,
+  2.9809
+ ],
+ "a3_fmnist_deadline_a0.1_s4": [
+  400,
+  2.9768
+ ],
+ "a3_fmnist_deadline_a0.5_s0": [
+  400,
+  2.9441
+ ],
+ "a3_fmnist_deadline_a0.5_s1": [
+  400,
+  2.9851
+ ],
+ "a3_fmnist_deadline_a0.5_s2": [
+  400,
+  2.9242
+ ],
+ "a3_fmnist_deadline_a0.5_s3": [
+  400,
+  2.9626
+ ],
+ "a3_fmnist_deadline_a0.5_s4": [
+  400,
+  2.9959
+ ],
+ "cifar_e1_deadline_a0.1_s0": [
+  900,
+  2.963
+ ],
+ "cifar_e1_deadline_a0.1_s1": [
+  900,
+  2.9853
+ ],
+ "cifar_e1_deadline_a0.1_s2": [
+  900,
+  2.9919
+ ],
+ "cifar_e1_deadline_a0.1_s3": [
+  900,
+  2.993
+ ],
+ "cifar_e1_deadline_a0.1_s4": [
+  900,
+  2.9925
+ ],
+ "cifar_e1_deadline_a0.5_s0": [
+  900,
+  2.9956
+ ],
+ "cifar_e1_deadline_a0.5_s1": [
+  900,
+  2.9896
+ ],
+ "cifar_e1_deadline_a0.5_s2": [
+  900,
+  2.9892
+ ],
+ "cifar_e1_deadline_a0.5_s3": [
+  900,
+  2.9808
+ ],
+ "cifar_e1_deadline_a0.5_s4": [
+  900,
+  2.9728
+ ],
+ "a4_bw0_fmnist_deadline_a0.1_s0": [
+  200,
+  2.9876
+ ],
+ "a4_bw0_fmnist_deadline_a0.1_s1": [
+  200,
+  2.9857
+ ],
+ "a4_bw0_fmnist_deadline_a0.1_s2": [
+  200,
+  2.9838
+ ],
+ "a4_bw15_fmnist_deadline_a0.1_s0": [
+  200,
+  2.999
+ ],
+ "a4_bw15_fmnist_deadline_a0.1_s1": [
+  200,
+  2.9178
+ ],
+ "a4_bw15_fmnist_deadline_a0.1_s2": [
+  200,
+  2.7037
+ ],
+ "a4_slow0_fmnist_deadline_a0.1_s0": [
+  200,
+  2.9249
+ ],
+ "a4_slow0_fmnist_deadline_a0.1_s1": [
+  200,
+  2.906
+ ],
+ "a4_slow0_fmnist_deadline_a0.1_s2": [
+  200,
+  2.9874
+ ],
+ "a4_slow20_fmnist_deadline_a0.1_s0": [
+  200,
+  2.9087
+ ],
+ "a4_slow20_fmnist_deadline_a0.1_s1": [
+  200,
+  2.9352
+ ],
+ "a4_slow20_fmnist_deadline_a0.1_s2": [
+  200,
+  2.9874
+ ],
+ "a4_fmnist_sweep_tau1.5_a0.1_s0": [
+  400,
+  1.4975
+ ],
+ "a4_fmnist_sweep_tau1.5_a0.1_s1": [
+  400,
+  1.4869
+ ],
+ "a4_fmnist_sweep_tau1.5_a0.1_s2": [
+  400,
+  1.4953
+ ],
+ "a4_fmnist_sweep_tau2_a0.1_s0": [
+  400,
+  1.9932
+ ],
+ "a4_fmnist_sweep_tau2_a0.1_s1": [
+  400,
+  1.9898
+ ],
+ "a4_fmnist_sweep_tau2_a0.1_s2": [
+  400,
+  1.9654
+ ],
+ "a4_fmnist_sweep_tau4_a0.1_s0": [
+  400,
+  3.8894
+ ],
+ "a4_fmnist_sweep_tau4_a0.1_s1": [
+  400,
+  3.8704
+ ],
+ "a4_fmnist_sweep_tau4_a0.1_s2": [
+  400,
+  3.9021
+ ],
+ "a4_fmnist_sweep_tau5_a0.1_s0": [
+  400,
+  4.9705
+ ],
+ "a4_fmnist_sweep_tau5_a0.1_s1": [
+  400,
+  4.9686
+ ],
+ "a4_fmnist_sweep_tau5_a0.1_s2": [
+  400,
+  4.4099
+ ]
+}

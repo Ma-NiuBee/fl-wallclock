@@ -1,0 +1,24 @@
+{
+  "n": 300,
+  "misses": 34,
+  "misses_by_seed": [
+    24,
+    1,
+    9
+  ],
+  "miss_pct": 11.333333333333334,
+  "max_predicted_s": 2.99526,
+  "max_measured_s": 3.08751,
+  "mean_absolute_relative_pct": 2.0308125879369343,
+  "signed_relative_pct": 1.9798186029889868,
+  "residual_mean_s": 0.05485753333333333,
+  "residual_sd_s": 0.03338329559322203,
+  "residual_median_s": 0.05401,
+  "residual_min_s": -0.03265,
+  "residual_max_s": 0.20178,
+  "sources": {
+    "results_sanity/sanity_fmnist_deadline_a0.1_s0/timing.csv": "e76bcca8cb323104a8a9a0876a2db4c9c7bfbaebbcec5ebf1ad927157177de2d",
+    "results_sanity/sanity_fmnist_deadline_a0.1_s1/timing.csv": "9855ceb9183d5186a49e7b68a1c779806f52c35cfd4578bb32d57179c9aa1b64",
+    "results_sanity/sanity_fmnist_deadline_a0.1_s2/timing.csv": "32ffe0d3675e0ba33360b3b42103e9e7cb3c89026374a0194261c6bdbc8283a8"
+  }
+}
