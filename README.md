@@ -95,7 +95,7 @@ The simulator (training, communication and aggregation) runs on the local CPU/GP
 ## Archiving and DOI
 
 - **Zenodo concept DOI (all versions):** [10.5281/zenodo.25736611](https://doi.org/10.5281/zenodo.25736611)
-- **Archived version DOIs:** v0.4.1 — [10.5281/zenodo.25736613](https://doi.org/10.5281/zenodo.25736613); v0.4.2 — [10.5281/zenodo.25736653](https://doi.org/10.5281/zenodo.25736653); v0.4.3 — [10.5281/zenodo.25736670](https://doi.org/10.5281/zenodo.25736670); v0.4.4 (final submission snapshot) — DOI_TO_FILL_V044. All were created automatically from GitHub releases via the Zenodo–GitHub integration.
+- **Archived version DOIs:** v0.4.1 — [10.5281/zenodo.25736613](https://doi.org/10.5281/zenodo.25736613); v0.4.2 — [10.5281/zenodo.25736653](https://doi.org/10.5281/zenodo.25736653); v0.4.3 — [10.5281/zenodo.25736670](https://doi.org/10.5281/zenodo.25736670); v0.4.4 (final submission snapshot) — [10.5281/zenodo.25737080](https://doi.org/10.5281/zenodo.25737080). All were created automatically from GitHub releases via the Zenodo–GitHub integration.
 - The manuscript in `tex/` (v0.4.4) states the data availability as this public GitHub repository plus the Zenodo concept DOI (all versions).
 - **Submission package (v0.4.4):** the compiled manuscript, LaTeX source archive, cover letter, highlights and the reference-verification note are in `outputs/submission_PE_v0.4.4_2026-12-29/`.
 
