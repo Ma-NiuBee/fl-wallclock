@@ -95,8 +95,11 @@ The simulator (training, communication and aggregation) runs on the local CPU/GP
 ## Archiving and DOI
 
 - **Zenodo concept DOI (all versions):** [10.5281/zenodo.25736611](https://doi.org/10.5281/zenodo.25736611)
-- **Archived version DOIs:** v0.4.1 — [10.5281/zenodo.25736613](https://doi.org/10.5281/zenodo.25736613); v0.4.2 — [10.5281/zenodo.25736653](https://doi.org/10.5281/zenodo.25736653); v0.4.3 (final submission snapshot) — [10.5281/zenodo.25736670](https://doi.org/10.5281/zenodo.25736670). All were created automatically from GitHub releases via the Zenodo–GitHub integration.
-- The manuscript in `tex/` (v0.4.3) states the data availability as this public GitHub repository plus the Zenodo concept DOI (all versions).
+- **Archived version DOIs:** v0.4.1 — [10.5281/zenodo.25736613](https://doi.org/10.5281/zenodo.25736613); v0.4.2 — [10.5281/zenodo.25736653](https://doi.org/10.5281/zenodo.25736653); v0.4.3 — [10.5281/zenodo.25736670](https://doi.org/10.5281/zenodo.25736670); v0.4.4 (final submission snapshot) — DOI_TO_FILL_V044. All were created automatically from GitHub releases via the Zenodo–GitHub integration.
+- The manuscript in `tex/` (v0.4.4) states the data availability as this public GitHub repository plus the Zenodo concept DOI (all versions).
+- **Submission package (v0.4.4):** the compiled manuscript, LaTeX source archive, cover letter, highlights and the reference-verification note are in `outputs/submission_PE_v0.4.4_2026-12-29/`.
+
+**Research-data revision note (v0.4.4, 2026-12-29).** Relative to the v0.4.3 archived snapshot, v0.4.4 applies textual corrections requested by external reviews: one abstract sentence on the 1200-second gap to adapted Oort is made precise on both datasets and skew levels; 30 duplicated trailing periods in paragraph headings are removed; the competing-interest heading and funding sentence follow Elsevier's standard wording; an AI-assisted implementation and verification paragraph is added to Section 5.1; and the cover letter is unified to first-person singular. No numerical result, table value, figure data, citation key, or empirical claim was changed; the manuscript remains 41 pages.
 
 If you use the code, logs or derived results, please cite the underlying manuscript and the archived release.
 
