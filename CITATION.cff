@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, logs or derived results, please cite the archived release and the manuscript."
+title: "fl-wallclock: code, logs and audit scripts for How Budget and Checkpoint Choices Affect Federated Learning Rankings"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Jinxi
+    affiliation: Dianchi College, Kunming, Yunnan, China
+    orcid: "https://orcid.org/0009-0002-1588-1034"
+version: 0.4.3
+date-released: 2026-12-29
+doi: 10.5281/zenodo.25736670
+url: https://github.com/Ma-NiuBee/fl-wallclock
+repository-code: https://github.com/Ma-NiuBee/fl-wallclock
+license: MIT
+keywords:
+  - federated learning
+  - wall-clock budget
+  - evaluation protocol
+  - client selection
+  - gradient compression
+preferred-citation:
+  type: article
+  title: "How Budget and Checkpoint Choices Affect Federated Learning Rankings"
+  authors:
+    - family-names: Zhang
+      given-names: Jinxi
+      affiliation: Dianchi College, Kunming, Yunnan, China
+      orcid: "https://orcid.org/0009-0002-1588-1034"
+  year: 2026
+  journal: "Performance Evaluation (manuscript in preparation)"

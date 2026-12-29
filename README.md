@@ -95,7 +95,7 @@ The simulator (training, communication and aggregation) runs on the local CPU/GP
 ## Archiving and DOI
 
 - **Zenodo concept DOI (all versions):** [10.5281/zenodo.25736611](https://doi.org/10.5281/zenodo.25736611)
-- **Archived version DOIs:** v0.4.1 — [10.5281/zenodo.25736613](https://doi.org/10.5281/zenodo.25736613); v0.4.2 — [10.5281/zenodo.25736653](https://doi.org/10.5281/zenodo.25736653). Both were created automatically from GitHub releases via the Zenodo–GitHub integration; v0.4.3 is the final submission snapshot.
+- **Archived version DOIs:** v0.4.1 — [10.5281/zenodo.25736613](https://doi.org/10.5281/zenodo.25736613); v0.4.2 — [10.5281/zenodo.25736653](https://doi.org/10.5281/zenodo.25736653); v0.4.3 (final submission snapshot) — [10.5281/zenodo.25736670](https://doi.org/10.5281/zenodo.25736670). All were created automatically from GitHub releases via the Zenodo–GitHub integration.
 - The manuscript in `tex/` (v0.4.3) states the data availability as this public GitHub repository plus the Zenodo concept DOI (all versions).
 
 If you use the code, logs or derived results, please cite the underlying manuscript and the archived release.
