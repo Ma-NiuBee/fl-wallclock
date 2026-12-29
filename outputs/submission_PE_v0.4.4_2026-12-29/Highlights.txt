@@ -1,0 +1,5 @@
+Rankings of six federated learning methods are compared under matched budgets
+Round and modeled time budgets can order the same methods differently
+Checkpoint choice reverses pairwise conclusions in two of four settings
+DeadlineFed leads early under modeled time; adapted Oort catches up later
+A single-host timing check reveals late completion of deadline rounds
