@@ -92,4 +92,12 @@ The simulator (training, communication and aggregation) runs on the local CPU/GP
 - **Manuscript text, figures, tables and derived result files** (`tex/`, `plots/`, `figures/`, `outputs/`, `results*/`, `calibration/`): Creative Commons Attribution 4.0 International (CC BY 4.0), see `LICENSE-CC-BY-4.0.txt`.
 - Raw Fashion-MNIST and CIFAR-10 datasets are **not** distributed here; they remain under their original terms and are downloaded from their distributors at runtime.
 
+## Archiving and DOI
+
+- **Zenodo concept DOI (all versions):** [10.5281/zenodo.25736611](https://doi.org/10.5281/zenodo.25736611)
+- **v0.4.1 archived release DOI:** [10.5281/zenodo.25736613](https://doi.org/10.5281/zenodo.25736613) — the first Zenodo archive, automatically created from GitHub release `v0.4.1` via the Zenodo–GitHub integration.
+- The manuscript in `tex/` (v0.4.2) states the data availability as this public GitHub repository plus the Zenodo concept DOI.
+
+If you use the code, logs or derived results, please cite the underlying manuscript and the archived release.
+
 Contact: Jinxi Zhang, Dianchi College, Kunming, Yunnan, China. Email 1713986259@qq.com. ORCID https://orcid.org/0009-0002-1588-1034.
